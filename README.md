@@ -69,3 +69,14 @@ This repository is private while the content is reviewed. It contains no employe
 
 ---
 *Portfolio project — business process improvement, data and automation.*
+
+
+## The wider portfolio
+
+**Process and systems:** identify a recurring operational problem and combine data, human review and automation into a practical workflow.
+
+This is one of four complementary case studies spanning **business analysis, data analytics, process automation and quantitative modelling**.
+
+[Mixed-frequency volatility forecasting](https://github.com/Mads981h/mixed-frequency-volatility-modeling) · [State-space pairs trading](https://github.com/Mads981h/state-space-pairs-trading) · [High-frequency price modelling](https://github.com/Mads981h/applied_time_series_econometrics_project)
+
+All four projects are currently private while being reviewed for a coordinated launch.
