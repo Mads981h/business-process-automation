@@ -1,10 +1,10 @@
-# Original workflow: Excel, Power Query and VBA (high-level)
+# Original workflow: Datasphere → R/Azure → Power Query → Excel/VBA (high-level)
 
 > **Source:** The project author's account of a past Excel/VBA solution at Salling Group. This note describes the workflow at a high level; it does not contain company source code, actual records, internal technical specifications, screenshots or SAP access details.
 
 ## 1. Purpose
 
-Help coordinators prepare purchase orders (POs) efficiently by combining a user-friendly Excel input sheet, **Power Query–supported data transformations and suggestions**, and **VBA automation** that created grouped purchase orders in SAP.
+Help coordinators prepare purchase orders (POs) efficiently by combining a user-friendly Excel input sheet, **upstream Datasphere data preparation through a daily automated R job on Azure**, **Power Query refresh and supporting data for suggestions**, and **VBA automation** that created grouped purchase orders in SAP.
 
 The workbook helped reduce repetitive manual steps while **preserving the coordinator's decision about how item lines should be allocated to POs**.
 
@@ -33,13 +33,18 @@ The number of rows was **not a hardcoded limit**. E.g., 20, 40, 60 or 100 item l
 
 ## 3. Background data and suggestions
 
-The workbook's dynamic supporting data, including suggestions for **ETA and related fields**, was handled through **Power Query (PQ)**. The underlying information drew on **both historical order data and a reference/lookup overview supplied by the logistics department**. This combined past observations with defined lookup rules:
+The original data pipeline had **two separate update events**:
+
+1. **Once per day:** an **R process running automatically through Azure** processed background data from **SAP Datasphere**.
+2. **When the Excel file was opened:** **Power Query (PQ) automatically refreshed** the workbook's supporting data, which enabled suggestions including **ETA and related fields**.
+
+The supporting data drew on **historical order data as well as a lookup overview from the logistics department**. This combined past observations with defined lookup rules:
 
 - **Varenr** was used to suggest **Incoterms**.
 - **ETD** and **POL** contributed to suggestions for **ETA**, **Forwarding Agent**, and **Incoterms**.
 - **POL, Varenr, and Kvantitet** were the required inputs for suggesting **Container Size** and **Freight Cost**.
 
-These outputs were **suggestions**, not proof of correct container fit or freight pricing. Power Query's role in dynamic data processing is confirmed by the author, but the exact queries, refresh trigger or frequency, formula placement, lookup precedence and matching keys have **not** been documented. Do not assume that each Excel cell edit triggered an instantaneous Power Query refresh or invent unverified formulas.
+These outputs were **suggestions**, not proof of correct container fit or freight pricing. The daily schedule of the R process and PQ's **refresh on workbook open** are author-confirmed. The exact storage/handoff between R and Power Query, R script, M queries, lookup precedence, and cell-level suggestion formulas are **not documented**. Do **not** claim that each Excel edit triggered a Power Query refresh; the workbook's suggested fields could use already-refreshed background data without another PQ execution.
 
 ## 4. Human decisions
 
@@ -85,7 +90,7 @@ The current `src/OrderWorkflowDemo.bas` is an **independent, intentionally small
 - it does **not** contain the complete 14-column form, background suggestions, or any SAP integration;
 - it currently assumes at most five *distinct* items per PO **as an illustrative rule only**, which is not established by the original workflow.
 
-**Planned reconstruction** (using fictional data only): 14-column input -> **Power Query** transformations over synthetic historical data and logistics rule lookups -> suggestions with documented precedence and an explicit refresh model -> user-controlled PO grouping -> pre-run validation/status -> **VBA-driven, simulated sequential** PO creation and synthetic PO-number feedback -> a post-run reminder for order emails. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
+**Planned reconstruction** (using fictional data only): synthetic daily extract emulating the **Datasphere → R on Azure** stage -> **Power Query refresh on workbook open** over fictional historical data and logistics rule lookups -> 14-column Excel input and suggestions with documented example precedence -> user-controlled PO grouping -> pre-run validation/status -> **VBA-driven, simulated sequential** PO creation and synthetic PO-number feedback -> a post-run reminder for order emails. No real employer datasets, live Datasphere integration or SAP order creation will be published. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
 
 ## 8. Why this is a business-analysis case
 
