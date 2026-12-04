@@ -71,7 +71,7 @@ The repository contains **new, entirely fictional example code** to illustrate t
 
 ### Confidentiality
 
-This repository is private while the content is reviewed. It contains no employer-owned macros, non-public business records, actual supplier information, credentials, internal screenshots or real system connections. All fictional rates, freight calculations and container-size suggestions are for illustration only.
+This public repository uses independently written fictional examples and contains no employer-owned macros, non-public business records, actual supplier information, credentials, internal screenshots or real system connections. All fictional rates, freight calculations and container-size suggestions are for illustration only.
 
 ---
 *Portfolio project — business process improvement, data and automation.*
@@ -85,4 +85,4 @@ This is one of four complementary case studies spanning **business analysis, dat
 
 [Mixed-frequency volatility forecasting](https://github.com/Mads981h/mixed-frequency-volatility-modeling) · [State-space pairs trading](https://github.com/Mads981h/state-space-pairs-trading) · [High-frequency price modelling](https://github.com/Mads981h/applied_time_series_econometrics_project)
 
-All four projects are currently private while being reviewed for a coordinated launch.
+All four portfolio cases are publicly available; see the linked projects above.
