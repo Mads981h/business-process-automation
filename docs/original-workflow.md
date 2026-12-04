@@ -94,7 +94,7 @@ The current primary demonstration, [`src/FullPOWorkflowDemo.bas`](../src/FullPOW
 
 An optional [Power Query M example](../powerquery/EnrichedHistory.pq) demonstrates combining the local fictional reference tables, including the ability to configure **refresh when Excel opens**. A separate [synthetic R script](../scripts/generate_synthetic_extract.R) models an offline daily extract step. **The VBA demo does not currently consume PQ's output**, and the R script does not automatically feed the workbook. These are deliberately separated educational components, not a fully reproduced employer data pipeline.
 
-A prior five-field module (`src/OrderWorkflowDemo.bas`) remains as an early, incomplete experiment and is **not the recommended demo**. It contained a five-distinct-items assumption that was purely illustrative and is not part of the full 14-field version.
+An earlier five-field prototype was superseded and removed from the current file tree. Its five-distinct-items assumption was illustrative only and is **not** part of the full 14-field version (older commits remain available in Git history).
 
 All reference data, business-rule thresholds, rates and suggested container sizes in the new demo are fictional. Master-data quality prevents a claim of reliably validated physical container fit. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
 
