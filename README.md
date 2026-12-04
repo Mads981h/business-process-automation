@@ -9,11 +9,14 @@ During my time at Salling Group, I independently built and maintained an Excel/V
 It went beyond filling out a spreadsheet. The workflow combined:
 
 1. **14 user-facing columns** including Varenr, Kvantitet, ETD, ETA, POL, POD, PO #, Purpose, Forwarding Agent, Incoterms, Urgency Date, Container Size, Discount, and Freight Cost.
-2. **Background data** to suggest fields such as Incoterms, ETA, forwarding agent, container size and freight cost when sufficient inputs were provided.
-3. **Human oversight:** coordinators entered optional details and decided which items should be grouped under each PO number.
-4. **SAP-based PO creation** in the original workplace tool and feedback of the actual SAP PO number into the Excel sheet after successful creation.
+2. **Historical data and fixed logistics lookup rules** to suggest Incoterms, ETA and forwarding agents. **POL + Varenr + Kvantitet** were needed for suggested container size and freight cost.
+3. **Human oversight:** coordinators supplied optional details, assigned item lines to their POs, and checked order status **before** starting the automation.
+4. **Automatic, sequential SAP PO creation:** the original tool processed each PO group in turn, then replaced the provisional identifier with its **actual SAP PO number**.
+5. **Post-processing by coordinators:** order emails were sent after the macro had run.
 
 The number of rows could vary, and multiple item numbers could be grouped into the same PO. The example of five items on one PO is not a verified hard maximum.
+
+**A genuine limitation:** I wanted to validate suggested container sizes more accurately, but underlying units of measure (UoM) and actual item dimensions were not sufficiently reliable. Correcting that master data was outside my remit. The tool made suggestions; it did **not** guarantee correct physical container sizing.
 
 ➡️ **[Read the original workflow at a high level](docs/original-workflow.md)**
 
@@ -49,11 +52,13 @@ The current demonstration does not connect to SAP or create real orders. **It ha
 
 Recreate the workflow **independently, with synthetic data and new code**:
 
-- 14-column Excel interface and separate fictional reference-data sheets.
-- Automatic suggestions with explicit business rules and a clear distinction between suggestions and manual overrides.
-- User-controlled PO grouping with variable numbers of item lines.
-- Validation and a transparent exception review.
-- **Simulated** SAP submission and return of **fictional** PO numbers, with no external system access.
+- 14-column Excel interface, fictional historical data and fictional logistics lookups.
+- Automatic suggestions from documented example rules, with manual review and override.
+- User-controlled PO grouping, independent of total input volume.
+- Pre-run status checks and a transparent exception review.
+- **Simulated sequential** PO creation and return of **fictional** PO numbers, with no SAP access.
+- Post-run reminder for manual order emails.
+- Explicit warning where missing or unreliable UoM/dimensions prevent trustworthy container-size validation.
 - Repeatable tests and a short demonstration for non-technical hiring managers.
 
 ## Privacy and provenance
