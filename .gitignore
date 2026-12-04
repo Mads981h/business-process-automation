@@ -1,0 +1,7 @@
+# Local Excel workbooks and temporary Office files
+*.xlsm
+*.xlsx
+*.xlsb
+~$*
+.DS_Store
+Thumbs.db
