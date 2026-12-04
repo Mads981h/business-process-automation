@@ -67,9 +67,8 @@ Public Sub SetupFullDemo()
 
     routes.Range("A1:E1").Value = Array("POL", "TransitDays", _
         "Forwarding Agent", "DefaultIncoterms", "RouteSurcharge")
-    routes.Range("A2:E3").Value = Array( _
-        Array("Shanghai", 31, "Demo Forwarder A", "FOB", 85), _
-        Array("Ningbo", 33, "Demo Forwarder B", "FOB", 95))
+    routes.Range("A2:E2").Value = Array("Shanghai", 31, "Demo Forwarder A", "FOB", 85)
+    routes.Range("A3:E3").Value = Array("Ningbo", 33, "Demo Forwarder B", "FOB", 95)
     reg.Range("A1:F1").Value = Array("Temporary PO", "Simulated SAP PO", _
         "Item lines", "Quantity", "Result", "Recorded at")
 
