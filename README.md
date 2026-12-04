@@ -14,6 +14,8 @@ Coordinators needed to prepare purchase orders with variable numbers of item lin
 
 The opportunity was not to replace their judgment, but to remove repetitive steps and make the process easier to execute consistently.
 
+**[See a four-line fictional example without opening Excel](docs/without-excel-preview.md)** — from data-backed proposals to grouped, simulated PO numbers.
+
 ## 2. The solution
 
 The original tool combined an Excel input sheet with **14 fields**, supporting data and VBA automation:
