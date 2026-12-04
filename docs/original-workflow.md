@@ -1,10 +1,10 @@
-# Original workflow: business-process architecture (high-level)
+# Original workflow: Excel, Power Query and VBA (high-level)
 
 > **Source:** The project author's account of a past Excel/VBA solution at Salling Group. This note describes the workflow at a high level; it does not contain company source code, actual records, internal technical specifications, screenshots or SAP access details.
 
 ## 1. Purpose
 
-Help coordinators prepare purchase orders (POs) efficiently by combining a user-friendly Excel input sheet, reference-data-driven suggestions, and automated transfer of grouped item lines into SAP.
+Help coordinators prepare purchase orders (POs) efficiently by combining a user-friendly Excel input sheet, **Power Query–supported data transformations and suggestions**, and **VBA automation** that created grouped purchase orders in SAP.
 
 The workbook helped reduce repetitive manual steps while **preserving the coordinator's decision about how item lines should be allocated to POs**.
 
@@ -33,13 +33,13 @@ The number of rows was **not a hardcoded limit**. E.g., 20, 40, 60 or 100 item l
 
 ## 3. Background data and suggestions
 
-The workbook's suggestions drew on **both historical order data and a reference/lookup overview supplied by the logistics department**. This combined past observations with defined lookup rules:
+The workbook's dynamic supporting data, including suggestions for **ETA and related fields**, was handled through **Power Query (PQ)**. The underlying information drew on **both historical order data and a reference/lookup overview supplied by the logistics department**. This combined past observations with defined lookup rules:
 
 - **Varenr** was used to suggest **Incoterms**.
 - **ETD** and **POL** contributed to suggestions for **ETA**, **Forwarding Agent**, and **Incoterms**.
 - **POL, Varenr, and Kvantitet** were the required inputs for suggesting **Container Size** and **Freight Cost**.
 
-These outputs were **suggestions**, not proof of correct container fit or freight pricing. The precise lookup precedence, matching keys and formulas have not been independently documented and should not be invented in the portfolio reconstruction.
+These outputs were **suggestions**, not proof of correct container fit or freight pricing. Power Query's role in dynamic data processing is confirmed by the author, but the exact queries, refresh trigger or frequency, formula placement, lookup precedence and matching keys have **not** been documented. Do not assume that each Excel cell edit triggered an instantaneous Power Query refresh or invent unverified formulas.
 
 ## 4. Human decisions
 
@@ -79,13 +79,13 @@ The account does **not** establish a fixed maximum number of order rows, a speci
 
 ## 7. Relationship to the GitHub demo
 
-The current `src/OrderWorkflowDemo.bas` is an **independent, intentionally smaller prototype**:
+The current `src/OrderWorkflowDemo.bas` is an **independent, intentionally smaller VBA-only prototype** (and does not demonstrate the original Power Query component):
 - it reads 5 columns (Varenr, Kvantitet, POL, POD, PO_No);
 - it supports variable row counts and PO grouping;
 - it does **not** contain the complete 14-column form, background suggestions, or any SAP integration;
 - it currently assumes at most five *distinct* items per PO **as an illustrative rule only**, which is not established by the original workflow.
 
-**Planned reconstruction** (using fictional data only): 14-column input -> separate synthetic historical data and logistics rule lookups -> suggestions with documented precedence -> user-controlled PO grouping -> pre-run validation/status -> **simulated sequential** PO creation and synthetic PO-number feedback -> a post-run reminder for order emails. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
+**Planned reconstruction** (using fictional data only): 14-column input -> **Power Query** transformations over synthetic historical data and logistics rule lookups -> suggestions with documented precedence and an explicit refresh model -> user-controlled PO grouping -> pre-run validation/status -> **VBA-driven, simulated sequential** PO creation and synthetic PO-number feedback -> a post-run reminder for order emails. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
 
 ## 8. Why this is a business-analysis case
 
