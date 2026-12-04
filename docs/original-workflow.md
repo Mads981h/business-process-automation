@@ -33,13 +33,13 @@ The number of rows was **not a hardcoded limit**. E.g., 20, 40, 60 or 100 item l
 
 ## 3. Background data and suggestions
 
-The workbook contained a separate background-data sheet that supported context-sensitive suggestions:
+The workbook's suggestions drew on **both historical order data and a reference/lookup overview supplied by the logistics department**. This combined past observations with defined lookup rules:
 
-- Entering **Varenr** made it possible to suggest **Incoterms**.
-- Entering **ETD** and **POL** contributed to suggestions for **ETA**, **Forwarding Agent**, and **Incoterms**.
-- With further relevant information filled in, including **Kvantitet**, the workbook could suggest **Container Size** and **Freight Cost**.
+- **Varenr** was used to suggest **Incoterms**.
+- **ETD** and **POL** contributed to suggestions for **ETA**, **Forwarding Agent**, and **Incoterms**.
+- **POL, Varenr, and Kvantitet** were the required inputs for suggesting **Container Size** and **Freight Cost**.
 
-**To clarify before faithfully reconstructing the formulas:** What precisely were the additional two fields required for the container/freight suggestions? Which fields had precedence when item-based and route-based Incoterms differed? What was the source and nature of the reference tables? This documentation makes no assumptions about those details.
+These outputs were **suggestions**, not proof of correct container fit or freight pricing. The precise lookup precedence, matching keys and formulas have not been independently documented and should not be invented in the portfolio reconstruction.
 
 ## 4. Human decisions
 
@@ -47,24 +47,35 @@ Coordinators supplied **Purpose**, **Urgency Date**, or **Discount** when releva
 
 Crucially, coordinators themselves assigned item lines to the right **PO #** to control the size/composition of individual POs. A shared PO number across multiple rows was **intentional**, not necessarily a duplicate. The author's example of five item numbers on one PO illustrates possible grouping, **not a confirmed universal maximum**.
 
-## 5. Processing and SAP feedback
+## 5. Processing, checks, and SAP feedback
 
-After preparation:
+The coordinator remained responsible for two review points:
 
-1. Excel identified relevant populated item rows.
-2. The workflow grouped the item lines using their assigned **PO #**.
-3. VBA transferred the grouped order information to **SAP** to create the orders.
-4. Once an order was created, the temporary **PO #** in Excel was replaced by the corresponding **actual SAP PO number**.
+- **Before running the code:** review the order status and check the prepared data.
+- **After the code completed:** send the necessary order emails.
 
-This made the final identifiers visible in the same workbook used to prepare the orders.
+Between those checkpoints, the original tool ran automatically:
 
-The exact SAP automation interface, error handling, transaction ordering and exception rules have **not** been documented. We must not reconstruct those as facts.
+1. Excel identified the relevant populated item lines and grouped them by the coordinator-assigned **PO #**.
+2. VBA went through the PO groups **automatically, creating one PO at a time in SAP**.
+3. After each order was created, the temporary **PO #** in the workbook was replaced by the corresponding **actual SAP PO number**.
+4. Processing continued through the remaining PO groups.
 
-## 6. Outcome and limitations
+This is a user-controlled, batch-style workflow: the coordinator chose how to group items and checked status before running; the tool handled sequential creation and returned the real identifiers; the coordinator then handled order emails.
 
-The author reports that the original automation reduced an order-related recurring workflow from several hours to approximately one hour in the circumstances in which it was used. The tool was useful and reasonably user-friendly but was **not fully finished** and had potential for further improvement.
+**Not yet documented:** the exact SAP automation interface, handling of failures or partially completed batches, and specific status rules. Do not reproduce an internal SAP integration or present an assumed error-recovery design as historical fact.
 
-The account does **not** establish a fixed maximum number of order rows, an actual SAP API, a strict maximum of five item numbers per PO, or rules for how POL/POD consistency was enforced. The portfolio should avoid presenting those as facts.
+## 6. Outcome, constraints, and improvement opportunities
+
+The author reports that the original automation reduced a recurring order-related workflow from **several hours to approximately one hour** in the context in which it was used. The tool met the practical need and was reasonably user-friendly, even though it was **not fully finished**.
+
+A particularly important limitation involved **master data quality**: the author wanted to validate proposed container sizes more reliably and make the tool even less demanding for coordinators. However, **units of measure (UoM)** and actual item dimensions/sizes were not sufficiently reliable in the underlying records. Correcting those master data was a substantial task outside the author's remit.
+
+**Implemented:** contextual proposals, user-controlled PO assignment, sequential SAP creation, and returning SAP PO identifiers.
+
+**Not implemented / not established:** reliable automatic validation that the suggested container size was physically appropriate; cleanup of incorrect UoM and dimensions; or a fully autonomous decision about PO grouping. These must not be presented as completed features.
+
+The account does **not** establish a fixed maximum number of order rows, a specific SAP API, a strict maximum of five item numbers per PO, or rules for how POL/POD consistency was enforced.
 
 ## 7. Relationship to the GitHub demo
 
@@ -74,7 +85,7 @@ The current `src/OrderWorkflowDemo.bas` is an **independent, intentionally small
 - it does **not** contain the complete 14-column form, background suggestions, or any SAP integration;
 - it currently assumes at most five *distinct* items per PO **as an illustrative rule only**, which is not established by the original workflow.
 
-**Planned reconstruction** (using fictional data only): 14-column input -> separate synthetic lookup tables -> suggestions with documented precedence -> manual grouping -> validation -> **simulated** PO creation and synthetic PO-number feedback. No genuine SAP integration or real business data will be published.
+**Planned reconstruction** (using fictional data only): 14-column input -> separate synthetic historical data and logistics rule lookups -> suggestions with documented precedence -> user-controlled PO grouping -> pre-run validation/status -> **simulated sequential** PO creation and synthetic PO-number feedback -> a post-run reminder for order emails. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
 
 ## 8. Why this is a business-analysis case
 
