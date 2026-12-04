@@ -269,7 +269,7 @@ Public Sub SimulatePOCreation()
     Dim groups As Object, invalidGroups As Object
     Dim groupKey As Variant, key As String, id As String
     Dim quantity As Double, lineCount As Long
-    Dim nCreated As Long, nBlocked As Long
+    Dim nCreated As Long, nBlocked As Long, nUnassigned As Long
 
     If Not SheetExists(SHEET_INPUT) Or Not SheetExists(SHEET_REGISTER) Then
         MsgBox "First run SetupFullDemo.", vbExclamation
@@ -287,7 +287,9 @@ Public Sub SimulatePOCreation()
     For r = 2 To lastRow
         If RowHasInput(ws, r) Then
             key = CellText(ws.Cells(r, 7))
-            If Len(key) > 0 And Left$(key, 4) <> "SIM-" Then
+            If Len(key) = 0 Then
+                nUnassigned = nUnassigned + 1
+            ElseIf Left$(key, 4) <> "SIM-" Then
                 If Not groups.Exists(key) Then groups.Add key, True
                 If CellText(ws.Cells(r, 15)) <> "READY" Then invalidGroups(key) = True
             End If
@@ -343,7 +345,8 @@ Public Sub SimulatePOCreation()
     reg.Columns("A:F").AutoFit
     ws.Columns("A:P").AutoFit
     MsgBox nCreated & " PO group(s) SIMULATED; " & nBlocked & _
-           " held for review." & vbCrLf & _
+           " group(s) held for review; " & nUnassigned & _
+           " row(s) missing a PO number." & vbCrLf & _
            "No SAP orders or emails were created.", vbInformation
 End Sub
 
