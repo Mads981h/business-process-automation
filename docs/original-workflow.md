@@ -84,13 +84,19 @@ The account does **not** establish a fixed maximum number of order rows, a speci
 
 ## 7. Relationship to the GitHub demo
 
-The current `src/OrderWorkflowDemo.bas` is an **independent, intentionally smaller VBA-only prototype** (and does not demonstrate the original Power Query component):
-- it reads 5 columns (Varenr, Kvantitet, POL, POD, PO_No);
-- it supports variable row counts and PO grouping;
-- it does **not** contain the complete 14-column form, background suggestions, or any SAP integration;
-- it currently assumes at most five *distinct* items per PO **as an illustrative rule only**, which is not established by the original workflow.
+The current primary demonstration, [`src/FullPOWorkflowDemo.bas`](../src/FullPOWorkflowDemo.bas), is an **independently authored 14-field Excel/VBA prototype with fictional data**:
 
-**Planned reconstruction** (using fictional data only): synthetic daily extract emulating the **Datasphere → R on Azure** stage -> **Power Query refresh on workbook open** over fictional historical data and logistics rule lookups -> 14-column Excel input and suggestions with documented example precedence -> user-controlled PO grouping -> pre-run validation/status -> **VBA-driven, simulated sequential** PO creation and synthetic PO-number feedback -> a post-run reminder for order emails. No real employer datasets, live Datasphere integration or SAP order creation will be published. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
+- it generates **variable numbers of item lines** and lets users assign groups of different sizes;
+- it creates local **Historical** and **Logistics** tables containing invented values;
+- it proposes fields using lookups and provides a **pre-run validation/status review**;
+- it simulates sequential PO creation and replaces temporary group identifiers with **fictional SIM-PO numbers**;
+- it does **not** connect to SAP, Datasphere, Azure, email, or any real business system.
+
+An optional [Power Query M example](../powerquery/EnrichedHistory.pq) demonstrates combining the local fictional reference tables, including the ability to configure **refresh when Excel opens**. A separate [synthetic R script](../scripts/generate_synthetic_extract.R) models an offline daily extract step. **The VBA demo does not currently consume PQ's output**, and the R script does not automatically feed the workbook. These are deliberately separated educational components, not a fully reproduced employer data pipeline.
+
+A prior five-field module (`src/OrderWorkflowDemo.bas`) remains as an early, incomplete experiment and is **not the recommended demo**. It contained a five-distinct-items assumption that was purely illustrative and is not part of the full 14-field version.
+
+All reference data, business-rule thresholds, rates and suggested container sizes in the new demo are fictional. Master-data quality prevents a claim of reliably validated physical container fit. Real SAP access and employer data will not be published. Model suggested container sizes as estimates, with unverified dimensions/UoM clearly flagged, not as guaranteed fit.
 
 ## 8. Why this is a business-analysis case
 
