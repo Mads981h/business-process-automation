@@ -8,6 +8,10 @@
 
 **[Læs casen på dansk: Problem → Teknik → Resultat](docs/case-praesentation.md)** · [Full workflow notes](docs/original-workflow.md)
 
+![Fictional purchase-order worksheet grouped into simulated PO IDs](figures/fictional-po-journey.svg)
+
+*Illustration of the workflow, using fictional item numbers and no real SAP integration. The reported time saving comes from the original work, not from this simulation.*
+
 ## 1. The business problem
 
 Coordinators needed to prepare purchase orders with variable numbers of item lines and different groupings. They repeatedly dealt with item, quantity, shipping and commercial information while still having to decide **which lines belonged on each PO**.
