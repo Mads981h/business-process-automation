@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="510" viewBox="0 0 1160 510" role="img" aria-labelledby="tit desc">
+<title id="tit">Fictional purchase-order preparation and simulation workflow</title>
+<desc id="desc">Four fictional SKU lines grouped into two temporary purchase orders, checked and assigned simulated PO IDs. No real SAP or employer data involved.</desc>
+<rect width="1160" height="510" rx="18" fill="#ffffff"/>
+<rect width="1160" height="82" rx="18" fill="#122d42"/><rect y="64" width="1160" height="18" fill="#122d42"/>
+<text x="35" y="34" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.7" font-weight="700" fill="#95d7ca">FICTIONAL PORTFOLIO ILLUSTRATION · NOT AN ORIGINAL SCREENSHOT</text>
+<text x="35" y="65" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#ffffff">From worksheet lines to grouped simulated orders</text>
+<g font-family="Arial,sans-serif">
+<rect x="30" y="112" width="510" height="275" rx="12" fill="#f3f7fa" stroke="#bfd0dc"/>
+<text x="49" y="146" font-size="18" font-weight="700" fill="#203d4e">1. Coordinator prepares item lines</text>
+<text x="49" y="169" font-size="13" fill="#496776">Showing 5 of the 14 real workflow field categories</text>
+<rect x="48" y="188" width="472" height="38" rx="5" fill="#dbe7ee"/>
+<g font-size="13" fill="#304e60" font-weight="700"><text x="64" y="211">Varenr</text><text x="180" y="211">Qty</text><text x="255" y="211">POL</text><text x="370" y="211">PO #</text></g>
+<g font-size="14" fill="#304e60">
+<text x="64" y="250">SKU-001</text><text x="185" y="250">5</text><text x="255" y="250">Shanghai</text><text x="373" y="250" font-weight="700">TMP-001</text>
+<text x="64" y="285">SKU-002</text><text x="180" y="285">10</text><text x="255" y="285">Shanghai</text><text x="373" y="285" font-weight="700">TMP-001</text>
+<text x="64" y="320">SKU-003</text><text x="180" y="320">15</text><text x="255" y="320">Ningbo</text><text x="373" y="320" font-weight="700">TMP-002</text>
+<text x="64" y="355">SKU-004</text><text x="180" y="355">20</text><text x="255" y="355">Ningbo</text><text x="373" y="355" font-weight="700">TMP-002</text>
+</g>
+<path d="M75 259h425M75 294h425M75 329h425" stroke="#d7e3e9" stroke-width="1"/>
+<path d="M554 244h60" stroke="#62879b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M603 234l12 10-12 10" stroke="#62879b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="632" y="112" width="498" height="275" rx="12" fill="#eef7f4" stroke="#abd3c9"/>
+<text x="650" y="146" font-size="18" font-weight="700" fill="#24584d">2. Validate &amp; simulate each PO group</text>
+<text x="650" y="169" font-size="13" fill="#47776d">One fictional ID per temporary group</text>
+<rect x="652" y="191" width="455" height="76" rx="8" fill="#d6eae4"/>
+<text x="670" y="217" font-size="15" font-weight="700" fill="#315d52">TMP-001</text><text x="775" y="217" font-size="18" fill="#315d52">→</text><text x="829" y="217" font-size="17" font-weight="700" fill="#1e5b4b">SIM-PO-0001</text>
+<text x="670" y="246" font-size="13" fill="#315d52">2 item lines · coordinator-selected group</text>
+<rect x="652" y="285" width="455" height="76" rx="8" fill="#d6eae4"/>
+<text x="670" y="311" font-size="15" font-weight="700" fill="#315d52">TMP-002</text><text x="775" y="311" font-size="18" fill="#315d52">→</text><text x="829" y="311" font-size="17" font-weight="700" fill="#1e5b4b">SIM-PO-0002</text>
+<text x="670" y="340" font-size="13" fill="#315d52">2 item lines · coordinator-selected group</text>
+</g>
+<line x1="30" y1="410" x2="1130" y2="410" stroke="#d6e0e6"/>
+<text x="35" y="440" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#18384b">Historical workplace result:</text>
+<text x="282" y="440" font-family="Arial,sans-serif" font-size="15" fill="#18384b">repeated work reduced from several hours to approximately one hour</text>
+<text x="35" y="474" font-family="Arial,sans-serif" font-size="13" fill="#637b8a">No live SAP, no real orders, no employer-owned code. Historical time saving is a personal recollection, not a demo benchmark.</text>
+</svg>
