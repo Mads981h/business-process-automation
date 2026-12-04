@@ -1,62 +1,63 @@
-# Business Process Automation | Dynamic PO grouping with Excel/VBA
+# Business Process Automation | Excel/VBA and PO workflows
 
-> **From manually assembling purchase orders to controlled, flexible data processing.**
+> A portfolio case about designing practical tools that connect **data, people, and business processes**.
 
-This portfolio case illustrates my approach to analysing and automating a repetitive business workflow. It focuses on **five inputs per item line** and on assigning a variable number of items to a purchase order (PO).
+## The real problem behind this project
 
-## Five inputs for each item line
+During my time at Salling Group, I independently built and maintained an Excel/VBA-based tool supporting purchase-order preparation and creation. A recurring workflow that previously took several hours was reduced to around one hour in the context in which it was used. The tool was useful and relatively user-friendly, although not fully finished.
 
-| Input field | Meaning in this fictional demo |
-|---|---|
-| **Varenr** | Item number / SKU |
-| **Kvantitet** | Quantity |
-| **POL** | Port of Loading |
-| **POD** | Port of Discharge |
-| **PO_No** | Which PO the item should belong to |
+It went beyond filling out a spreadsheet. The workflow combined:
 
-**PO_No is a grouping field**, not a unique ID for every row. Multiple different items can be assigned to the same PO. The example uses **a configurable rule in the VBA source of up to five distinct item numbers per PO**; actual rules would be defined with the business user.
+1. **14 user-facing columns** including Varenr, Kvantitet, ETD, ETA, POL, POD, PO #, Purpose, Forwarding Agent, Incoterms, Urgency Date, Container Size, Discount, and Freight Cost.
+2. **Background data** to suggest fields such as Incoterms, ETA, forwarding agent, container size and freight cost when sufficient inputs were provided.
+3. **Human oversight:** coordinators entered optional details and decided which items should be grouped under each PO number.
+4. **SAP-based PO creation** in the original workplace tool and feedback of the actual SAP PO number into the Excel sheet after successful creation.
 
-The total input size is **not fixed at 40 rows**. You can paste 20, 60, 100 or any other number of item lines in columns A:E. The macro determines the populated range dynamically, reads the values into an array, and validates every partially populated row rather than silently dropping incomplete records.
+The number of rows could vary, and multiple item numbers could be grouped into the same PO. The example of five items on one PO is not a verified hard maximum.
 
-> A quantity of 0, a missing field or an Excel `#N/A` error is treated as an exception requiring review, **not** as a row to be skipped.
+➡️ **[Read the original workflow at a high level](docs/original-workflow.md)**
 
-## Professional background and confidentiality
+## What is actually in this repository today?
 
-At Salling Group, I developed and maintained Excel/VBA automation for recurring order-related work. In a recurring workflow involving approximately 40 orders at the time, the process was reduced from several hours to approximately one hour.
+**Important:** The current VBA module is a *small educational prototype*, not a recreation of the full system described above.
 
-**This repository is NOT the original company solution.** It is a newly written, educational demonstration using fictional data and no company files, code, credentials or SAP integration. The 40-order figure is historical context, **not** a limit of the algorithm or a performance result from this demo.
+The existing [`src/OrderWorkflowDemo.bas`](src/OrderWorkflowDemo.bas) focuses on just **five fields**: Varenr, Kvantitet, POL, POD and PO_No. It demonstrates reading variable amounts of Excel input, validating data, and grouping item lines by PO number.
 
-## What the demo does
+It does **not yet** implement the full 14-column experience, suggestions from background data, real or simulated SAP order creation, or return of the final system PO number.
 
-1. Reads five Excel input columns, regardless of how many item lines are entered.
-2. Skips only completely blank rows.
-3. Flags missing Varenr, POL, POD or PO assignment; Excel errors; and invalid quantities.
-4. Uses **PO_No** to group up to five different item numbers onto a PO (demo assumption).
-5. Produces a **Validation** worksheet with each line's status and a **PO_Summary** with quantities and counts per PO.
-6. **Never places an order** or connects to an external system.
+The current module also uses an **illustrative maximum of five distinct items per PO**. That is a demo rule, **not** a confirmed constraint from the original solution. We will revisit it as we develop a more faithful synthetic reconstruction.
 
-A 20-line source sheet can contain POs with one, two, three, four or five items; their sizes are determined by the **PO_No values**, not by row positions.
-
-## Run it (Windows desktop Excel)
+## Run the present five-field prototype
 
 1. Download [`src/OrderWorkflowDemo.bas`](src/OrderWorkflowDemo.bas).
-2. Open a blank workbook and save it as `.xlsm`.
-3. Open the VBA editor (`Alt+F11`), choose **File → Import File**, and import the `.bas` module.
-4. Run `SetupDemoData`. Enter a number such as `20`, `60` or `100`; it generates fictional item lines, with example PO group sizes of 1, 3, 5, 2 and 4.
-5. Adjust or replace the input in the **Orders** sheet if desired. Columns A:E must be `Varenr`, `Kvantitet`, `POL`, `POD`, `PO_No` (in that order). Keep item and PO codes formatted as text if leading zeroes matter.
-6. Run `ValidateAndSummarise`.
-7. Inspect **Validation** and **PO_Summary**.
+2. In Windows desktop Excel, open a blank workbook and save it as `.xlsm`.
+3. Open the VBA editor (`Alt+F11`), choose **File → Import File**, and import the `.bas` file.
+4. Run `SetupDemoData` and choose a synthetic item-line count, such as 20, 60 or 100.
+5. Run `ValidateAndSummarise`.
+6. Inspect the `Orders`, `Validation` and `PO_Summary` worksheets.
 
-**Important:** Enable macros only if you trust their source. The VBA uses Windows Excel's `Scripting.Dictionary` through late binding.
+The current demonstration does not connect to SAP or create real orders. **It has not yet been executed and verified in desktop Excel.**
 
 ## Documentation
 
-- [Case study: business process and design decisions](docs/case-study.md)
-- [Test cases: variable sizes, missing data and PO grouping](docs/test-scenarios.md)
-- [VBA source](src/OrderWorkflowDemo.bas)
+- [Original end-to-end workflow, as described by its author](docs/original-workflow.md)
+- [Technical case study for the smaller demo](docs/case-study.md)
+- [Manual test scenarios](docs/test-scenarios.md)
+- [VBA demonstration module](src/OrderWorkflowDemo.bas)
 
-## Important limitations
+## Roadmap
 
-The demonstration assumes positive whole-number quantities and disallows repeating an item number within the same PO. It does **not** enforce POL/POD route consistency across a PO because that requirement has not been specified. The five-distinct-items limit is an illustrative business rule, not a verified description of the original company's rules. It does not create POs in SAP, and it has no production permissions, integration, or automated regression-test suite.
+Recreate the workflow **independently, with synthetic data and new code**:
 
-**Development status:** Source and documentation have been reviewed structurally, but the VBA has **not yet been executed in desktop Excel**. This private repository should remain private pending real execution tests and review for accuracy.
+- 14-column Excel interface and separate fictional reference-data sheets.
+- Automatic suggestions with explicit business rules and a clear distinction between suggestions and manual overrides.
+- User-controlled PO grouping with variable numbers of item lines.
+- Validation and a transparent exception review.
+- **Simulated** SAP submission and return of **fictional** PO numbers, with no external system access.
+- Repeatable tests and a short demonstration for non-technical hiring managers.
+
+## Privacy and provenance
+
+No Salling Group source code, internal datasets, credentials, screenshots, SAP endpoints or technical integration details are included here. The documented workflow is a high-level description by the author. All code and generated examples are independent portfolio material.
+
+**Keep this repository private until the description and implementation have been checked for accuracy and suitability for public sharing.**
